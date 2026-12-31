@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to ZIP</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="page">
+
+  <h1>PDF to ZIP</h1>
+  <p class="help-line">
+    Put several PDF files into one ZIP file. The PDFs are not changed in
+    any way - they go into the ZIP exactly as they are.
+  </p>
+
+  <!-- 1. Input box: add PDFs by button or drag and drop -->
+  <div class="card">
+    <div id="dropzone" class="dropzone">
+      <p><strong>Drag and drop</strong> your PDF files here</p>
+      <p class="help-line" style="margin-bottom:12px;">or</p>
+      <button id="add-button" type="button" class="secondary-button">Add PDF files</button>
+      <input id="file-input" type="file" accept="application/pdf,.pdf" multiple style="display:none">
+    </div>
+
+    <div id="error-box"></div>
+
+    <!-- The list of PDFs the student has added so far -->
+    <div id="file-list"></div>
+  </div>
+
+  <!-- ZIP file name -->
+  <div class="card">
+    <h2>Name your ZIP file</h2>
+    <input id="zip-name" type="text" class="text-input" placeholder="ZIP file name" value="documents">
+  </div>
+
+  <!-- 2. The one big main action button -->
+  <button id="make-zip-button" class="main-button" disabled>Make ZIP</button>
+
+  <!-- 3. The result -->
+  <div id="result-box"></div>
+
+  <footer>PDF to ZIP - built with Flask (runs only on your own computer)</footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
